@@ -1,0 +1,151 @@
+/* Admin Dashboard styling for Badam Bliss */
+
+.admin-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.metric-card {
+  background: var(--pure-white);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.metric-change {
+  font-size: 0.8rem;
+  color: var(--cardamom-green);
+  font-weight: 600;
+}
+
+/* Data Tables */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--pure-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 2rem;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th {
+  background: #fcfaf6;
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  border-bottom: 2px solid var(--glass-border);
+}
+
+.admin-table td {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #f3eeea;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+.admin-table tr:hover {
+  background: #faf8f5;
+}
+
+/* Status Pill Badges */
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: rgba(243, 156, 18, 0.1);
+  color: var(--accent-saffron);
+}
+
+.status-delivered, .status-approved, .status-paid {
+  background: rgba(88, 129, 87, 0.1);
+  color: var(--cardamom-green);
+}
+
+.status-processing {
+  background: rgba(52, 152, 219, 0.1);
+  color: #2980b9;
+}
+
+.status-outfordelivery {
+  background: rgba(26, 188, 156, 0.1);
+  color: #16a085;
+}
+
+.status-rejected, .status-cancelled {
+  background: rgba(230, 57, 70, 0.1);
+  color: var(--error-rose);
+}
+
+/* Stock Alert Badges */
+.stock-alert {
+  background: rgba(230, 57, 70, 0.1);
+  color: var(--error-rose);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* Action Buttons */
+.action-btn-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  border: 1px solid var(--glass-border);
+  background: var(--pure-white);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.action-btn:hover {
+  background: var(--text-dark);
+  color: var(--pure-white);
+}
+
+.action-btn-danger {
+  color: var(--error-rose);
+  border-color: rgba(230, 57, 70, 0.2);
+}
+
+.action-btn-danger:hover {
+  background: var(--error-rose);
+  color: var(--pure-white);
+}

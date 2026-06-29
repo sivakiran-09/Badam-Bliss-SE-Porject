@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Menu Catalog</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+          <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Catalog Section -->
+  <section class="container">
+    <h2 class="section-title">Chilled Badam Milk Catalog</h2>
+
+    <!-- Search & Filter Controls -->
+    <div class="search-bar-wrapper">
+      <input type="text" id="catalog-search" class="form-input" placeholder="Search product flavor, ingredients..." style="flex-grow:1;">
+      <button onclick="triggerCatalogSearch()" class="btn-primary" style="padding: 0 2rem;">Search</button>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem; margin-bottom: 3rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1.5rem;">
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" id="category-filters-container">
+        <button class="filter-btn active" onclick="filterByCategory('All', this)">All Flavors</button>
+        <button class="filter-btn" onclick="filterByCategory('Classic', this)">Classic</button>
+        <button class="filter-btn" onclick="filterByCategory('Specialty', this)">Specialty</button>
+        <button class="filter-btn" onclick="filterByCategory('Sugar Free', this)">Sugar Free</button>
+        <button class="filter-btn" onclick="filterByCategory('Family Pack', this)">Family Pack</button>
+        <button class="filter-btn" onclick="filterByCategory('Seasonal Flavors', this)">Seasonal</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <input type="checkbox" id="stevia-toggle" onchange="toggleSteviaProducts(this)" style="width:18px; height:18px; cursor:pointer;">
+        <label for="stevia-toggle" style="font-weight:600; cursor:pointer;">Show Sugar Free Only</label>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="catalog-grid-container">
+      <!-- Injected via products.js -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+  <script>
+    let activeFilters = {
+      category: 'All',
+      isSugarFree: false,
+      search: ''
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCatalog('catalog-grid-container', activeFilters);
+
+      // Support enter key on search bar
+      document.getElementById('catalog-search').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          triggerCatalogSearch();
+        }
+      });
+    });
+
+    function filterByCategory(categoryName, btnEl) {
+      // Toggle button highlighting
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      activeFilters.category = categoryName;
+      loadCatalog('catalog-grid-container', activeFilters);
+    }
+
+    function toggleSteviaProducts(checkboxEl) {
+      activeFilters.isSugarFree = checkboxEl.checked;
+      loadCatalog('catalog-grid-container', activeFilters);
+    }
+
+    function triggerCatalogSearch() {
+      activeFilters.search = document.getElementById('catalog-search').value;
+      loadCatalog('catalog-grid-container', activeFilters);
+    }
+  </script>
+</body>
+</html>

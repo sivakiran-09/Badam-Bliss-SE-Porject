@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Shopping Cart</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+          <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Basket Showcase -->
+  <section class="container" style="min-height: 480px;">
+    <h2 class="section-title">Your Shopping Cart</h2>
+    
+    <div style="display: grid; grid-template-columns: 2fr 1.2fr; gap: 3rem; align-items: start;">
+      <!-- Basket items list -->
+      <div id="cart-items-list">
+        <!-- Rendered dynamically via cart.js -->
+      </div>
+
+      <!-- Checkout breakdown and points -->
+      <div id="cart-summary-panel">
+        <!-- Rendered dynamically via cart.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Clear old points credit if re-visiting cart
+      localStorage.removeItem('pointsRedeemed');
+      renderCartItems('cart-items-list', 'cart-summary-panel');
+    });
+  </script>
+</body>
+</html>

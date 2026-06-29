@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Log In</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html" class="btn-primary" style="color:#fff;">Sign Up</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+          <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Form Section -->
+  <section class="container">
+    <div class="auth-form-container glass-panel">
+      <h2 class="form-title">Welcome Back</h2>
+      <p style="text-align:center; color:var(--text-muted); margin-bottom: 2rem;">Log in to order premium badam milk and claim bottle returns.</p>
+
+      <div id="login-alert" class="alert-box"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="form-input" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group" style="margin-bottom:0.5rem;">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <div style="text-align:right; margin-bottom:1.5rem;">
+          <a href="#" onclick="alert('Demo reset instructions sent to your email. Password is customer123 / admin123.')" style="font-size:0.85rem; color:var(--accent-saffron); text-decoration:none; font-weight:600;">Forgot Password?</a>
+        </div>
+        
+        <button type="submit" class="btn-primary" style="width:100%; padding:0.9rem; font-size:1.05rem; margin-bottom:1.5rem;">Log In</button>
+      </form>
+
+      <p style="text-align:center; font-size:0.95rem; color:var(--text-muted);">New to Badam Bliss? <a href="register.html" style="color:var(--accent-saffron); text-decoration:none; font-weight:700;">Sign Up Here</a></p>
+      
+      <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px dashed var(--glass-border); text-align:center; font-size:0.85rem; color:var(--text-muted);">
+        <p><strong>Demo Accounts:</strong></p>
+        <p>Customer: <em>customer@badambliss.com</em> / <em>customer123</em></p>
+        <p>Administrator: <em>admin@badambliss.com</em> / <em>admin123</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Redirect if already logged in
+      if (state.token) {
+        window.location.href = state.user.role === 'admin' ? 'adminDashboard.html' : 'dashboard.html';
+      }
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-password').value;
+        handleLogin(email, pass, 'login-alert');
+      });
+    });
+  </script>
+</body>
+</html>

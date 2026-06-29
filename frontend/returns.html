@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Bottle Returns</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+          <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Customer Dashboard Layout -->
+  <section class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation Menu -->
+      <aside class="sidebar-menu">
+        <a href="dashboard.html" class="sidebar-link">🏠 Home Summary</a>
+        <a href="orderHistory.html" class="sidebar-link">📦 Order History</a>
+        <a href="returns.html" class="sidebar-link active">♻ Bottle Returns</a>
+        <a href="rewards.html" class="sidebar-link">💎 Rewards points</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Addresses</a>
+        <a href="notification.html" class="sidebar-link">🔔 Notifications Inbox</a>
+        <a href="support.html" class="sidebar-link">💬 Support Chat</a>
+      </aside>
+
+      <!-- Main Returns Panel -->
+      <main class="glass-panel" style="padding: 2.5rem;">
+        <h2 style="font-family:'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem;">Glass Bottle Returns</h2>
+        <p style="color:var(--text-muted); margin-bottom: 2.5rem;">Get rewarded for eco-friendly practices. Return empty glass bottles to earn <strong>20 reward points</strong> per bottle.</p>
+
+        <div id="returns-alert" class="alert-box"></div>
+
+        <!-- Submit Return Request Card -->
+        <div style="background:#fff; border:1px solid var(--glass-border); border-radius:var(--radius-sm); padding:2rem; margin-bottom:3rem; box-shadow:var(--glass-shadow);">
+          <h3 style="font-family:'Playfair Display', serif; margin-bottom:1.2rem; font-size:1.4rem;">Submit Return Request</h3>
+          <form id="bottle-return-form">
+            <div class="form-group">
+              <label class="form-label" for="return-order-select">Select Order Reference</label>
+              <select id="return-order-select" class="form-input" required>
+                <!-- Loaded dynamically via returns.js -->
+              </select>
+            </div>
+            
+            <div class="form-group" style="margin-bottom:1.5rem;">
+              <label class="form-label" for="bottles-count">Number of Bottles to Return</label>
+              <input type="number" id="bottles-count" min="1" class="form-input" placeholder="e.g. 2" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="padding:0.7rem 1.8rem; font-size:0.95rem;">Submit Request</button>
+          </form>
+        </div>
+
+        <!-- Returns list logs -->
+        <div>
+          <h3 style="font-family:'Playfair Display', serif; margin-bottom:1.2rem; font-size:1.4rem;">Bottle Return Transaction Ledger</h3>
+          <div id="user-returns-history">
+            <!-- Loaded dynamically via returns.js -->
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/returns.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!guardRoute('customer')) return;
+
+      loadEligibleReturnOrders('return-order-select', 'user-returns-history');
+
+      document.getElementById('bottle-return-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const orderId = document.getElementById('return-order-select').value;
+        const bottlesCount = document.getElementById('bottles-count').value;
+        submitBottleReturn(orderId, bottlesCount, 'returns-alert');
+      });
+    });
+  </script>
+</body>
+</html>

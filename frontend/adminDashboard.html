@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper" style="display:none;">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Layout -->
+  <section class="container">
+    <div class="dashboard-layout">
+      <!-- Admin Sidebar Menu -->
+      <aside class="sidebar-menu">
+        <a href="adminDashboard.html" class="sidebar-link active">📊 System Analytics</a>
+        <a href="adminProducts.html" class="sidebar-link">🥛 Product Catalog</a>
+        <a href="adminOrders.html" class="sidebar-link">📦 Order Tracking</a>
+        <a href="adminInventory.html" class="sidebar-link">🏭 Stock & Ingredients</a>
+        <a href="adminDiscounts.html" class="sidebar-link">🏷 Coupons & Returns</a>
+      </aside>
+
+      <!-- Main Admin Content Area -->
+      <main class="glass-panel" style="padding: 2.5rem;">
+        <h2 style="font-family:'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem;">Admin Analytics Panel</h2>
+        <p style="color:var(--text-muted); margin-bottom: 2.5rem;">Monitor system-wide sales revenues, manage product stock levels, and review user return credits.</p>
+
+        <!-- Metric Grid -->
+        <div class="admin-metrics-grid" id="admin-analytics-metrics">
+          <!-- Injected dynamically via admin.js -->
+        </div>
+
+        <!-- Sales Chart Mock & Operations info -->
+        <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:2.5rem;">
+          <div style="background:#fff; border:1px solid var(--glass-border); padding:2rem; border-radius:var(--radius-sm); box-shadow:var(--glass-shadow);" id="analytics-chart-mock">
+            <!-- Renders dynamically -->
+          </div>
+
+          <div style="background:#fff; border:1px solid var(--glass-border); padding:2rem; border-radius:var(--radius-sm); box-shadow:var(--glass-shadow);">
+            <h4 style="margin-bottom:1rem; font-weight:700;">System Short-cuts</h4>
+            <div style="display:flex; flex-direction:column; gap:0.8rem;">
+              <a href="adminProducts.html" class="btn-primary" style="text-align:center; font-size:0.9rem;">Launch New Product flavor</a>
+              <a href="adminOrders.html" class="btn-primary" style="text-align:center; font-size:0.9rem; background:#fff; color:var(--text-dark); border:1px solid var(--glass-border);">Verify Pending Deliveries</a>
+              <a href="adminDiscounts.html" class="btn-primary" style="text-align:center; font-size:0.9rem; background:#fff; color:var(--text-dark); border:1px solid var(--glass-border);">Approve Glass Bottle Returns</a>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!guardRoute('admin')) return;
+      loadAdminAnalytics();
+    });
+  </script>
+</body>
+</html>

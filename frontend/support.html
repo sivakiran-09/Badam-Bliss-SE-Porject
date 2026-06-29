@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Support Chat</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+          <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Customer Dashboard Layout -->
+  <section class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation Menu -->
+      <aside class="sidebar-menu">
+        <a href="dashboard.html" class="sidebar-link">🏠 Home Summary</a>
+        <a href="orderHistory.html" class="sidebar-link">📦 Order History</a>
+        <a href="returns.html" class="sidebar-link">♻ Bottle Returns</a>
+        <a href="rewards.html" class="sidebar-link">💎 Rewards points</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Addresses</a>
+        <a href="notification.html" class="sidebar-link">🔔 Notifications Inbox</a>
+        <a href="support.html" class="sidebar-link active">💬 Support Chat</a>
+      </aside>
+
+      <!-- Main Live Chat Panel -->
+      <main class="glass-panel" style="padding: 2.5rem; display: flex; flex-direction: column; height: 550px;">
+        <h2 style="font-family:'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.2rem;">Live Support Chat</h2>
+        <p style="color:var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">Chat in real-time with our support agents. Ask questions about rewards or returns.</p>
+
+        <!-- Message logs container -->
+        <div id="chat-bubbles-container" style="flex-grow:1; background:#fcfaf6; border:1px solid var(--glass-border); border-radius:var(--radius-sm); padding:1.5rem; overflow-y:auto; margin-bottom:1.5rem; display:flex; flex-direction:column;">
+          <!-- Loaded dynamically via support.js -->
+        </div>
+
+        <!-- Chat form input -->
+        <form id="chat-submit-form" style="display:flex; gap:0.5rem; align-items:center;">
+          <input type="text" id="chat-message-input" class="form-input" placeholder="Type a message..." required style="flex-grow:1;">
+          <button type="submit" class="btn-primary" style="padding:0.8rem 1.5rem;">Send</button>
+        </form>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/support.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!guardRoute('customer')) return;
+
+      loadSupportChatLogs('chat-bubbles-container');
+
+      // Poll chat history every 4 seconds to capture bot responses
+      const interval = setInterval(() => {
+        loadSupportChatLogs('chat-bubbles-container');
+      }, 4000);
+
+      window.addEventListener('beforeunload', () => clearInterval(interval));
+
+      document.getElementById('chat-submit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('chat-message-input').value;
+        postSupportMessage(msg, 'chat-bubbles-container', 'chat-message-input');
+      });
+    });
+  </script>
+</body>
+</html>

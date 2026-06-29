@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Manage Returns & Coupons</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper" style="display:none;">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Layout -->
+  <section class="container">
+    <div class="dashboard-layout">
+      <!-- Admin Sidebar Menu -->
+      <aside class="sidebar-menu">
+        <a href="adminDashboard.html" class="sidebar-link">📊 System Analytics</a>
+        <a href="adminProducts.html" class="sidebar-link">🥛 Product Catalog</a>
+        <a href="adminOrders.html" class="sidebar-link">📦 Order Tracking</a>
+        <a href="adminInventory.html" class="sidebar-link">🏭 Stock & Ingredients</a>
+        <a href="adminDiscounts.html" class="sidebar-link active">🏷 Coupons & Returns</a>
+      </aside>
+
+      <!-- Main Admin Content Area -->
+      <main class="glass-panel" style="padding: 2.5rem;">
+        <h2 style="font-family:'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem;">Manage Bottle Returns</h2>
+        <p style="color:var(--text-muted); margin-bottom: 2.5rem;">Audit empty glass bottle return requests submitted by clients. Approve returns to reward loyalty points.</p>
+
+        <!-- Returns Verification Table -->
+        <div>
+          <h3 style="font-family:'Playfair Display', serif; margin-bottom:1.2rem; font-size:1.3rem;">Pending & Historical Returns Validation</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Customer Name</th>
+                  <th>Quantity Returned</th>
+                  <th>Reward Points Value</th>
+                  <th>Current Status</th>
+                  <th>Actions Decision</th>
+                </tr>
+              </thead>
+              <tbody id="admin-returns-table-body">
+                <!-- Loaded dynamically via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!guardRoute('admin')) return;
+      loadAdminReturnsTable('admin-returns-table-body');
+    });
+  </script>
+</body>
+</html>

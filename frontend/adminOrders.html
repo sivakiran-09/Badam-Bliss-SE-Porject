@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Manage Deliveries</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper" style="display:none;">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Layout -->
+  <section class="container">
+    <div class="dashboard-layout">
+      <!-- Admin Sidebar Menu -->
+      <aside class="sidebar-menu">
+        <a href="adminDashboard.html" class="sidebar-link">📊 System Analytics</a>
+        <a href="adminProducts.html" class="sidebar-link">🥛 Product Catalog</a>
+        <a href="adminOrders.html" class="sidebar-link active">📦 Order Tracking</a>
+        <a href="adminInventory.html" class="sidebar-link">🏭 Stock & Ingredients</a>
+        <a href="adminDiscounts.html" class="sidebar-link">🏷 Coupons & Returns</a>
+      </aside>
+
+      <!-- Main Admin Content Area -->
+      <main class="glass-panel" style="padding: 2.5rem;">
+        <h2 style="font-family:'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem;">Manage Customer Orders</h2>
+        <p style="color:var(--text-muted); margin-bottom: 2.5rem;">Review order details, track payment statuses, change delivery checkpoints, and update dispatch courier remarks.</p>
+
+        <!-- Orders Table -->
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total Bill</th>
+                <th>Status</th>
+                <th>Action Status</th>
+                <th>Courier Dispatch Update</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-table-body">
+              <!-- Loaded dynamically via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!guardRoute('admin')) return;
+      loadAdminOrdersTable('admin-orders-table-body');
+    });
+  </script>
+</body>
+</html>

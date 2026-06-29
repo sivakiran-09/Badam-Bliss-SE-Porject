@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Secure Payment Gateway</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Secure Payment Container -->
+  <section class="container" style="max-width: 500px; margin: 6rem auto;">
+    <div class="glass-panel">
+      <div style="text-align:center; margin-bottom: 2rem;">
+        <span style="font-size: 1.5rem; font-weight:800; color:var(--text-muted);">🛡 SECURE CHECKOUT</span>
+        <h2 style="font-family:'Playfair Display', serif; font-size:2rem; margin-top:0.5rem;">Payment Gateway</h2>
+        <p style="color:var(--text-muted);">Amount Payable: <strong style="color:var(--text-dark); font-size:1.25rem;" id="payment-amount-label">₹0</strong></p>
+      </div>
+
+      <form id="payment-gateway-form">
+        <div class="form-group">
+          <label class="form-label" for="card-num">Card Number</label>
+          <input type="text" id="card-num" class="form-input" placeholder="4111 2222 3333 4444" pattern="\\d{16}" title="Please enter 16 digits card number" required>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+          <div class="form-group">
+            <label class="form-label" for="card-expiry">Expiry Date</label>
+            <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\\/\\d{2}" title="Format MM/YY" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="card-cvv">CVV</label>
+            <input type="password" id="card-cvv" class="form-input" placeholder="•••" pattern="\\d{3}" title="3 digit security code" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:2rem;">
+          <label class="form-label" for="card-name">Cardholder Name</label>
+          <input type="text" id="card-name" class="form-input" placeholder="John Doe" required>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; padding:1rem; font-size:1.1rem; background:linear-gradient(135deg, #16a085, #117a65); box-shadow:0 4px 15px rgba(22, 160, 133, 0.3);" id="pay-button">
+          Authorize Secure Payment
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!guardRoute('customer')) return;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const orderId = urlParams.get('orderId');
+      const total = urlParams.get('total');
+
+      if (!orderId || !total) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+
+      document.getElementById('payment-amount-label').textContent = `₹${total}`;
+
+      // Handle card gateway validation
+      document.getElementById('payment-gateway-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const payBtn = document.getElementById('pay-button');
+        payBtn.disabled = true;
+        payBtn.textContent = 'Processing transaction securely...';
+
+        setTimeout(() => {
+          // Success checkout notification
+          window.location.href = `orderConfirmation.html?orderId=${orderId}`;
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

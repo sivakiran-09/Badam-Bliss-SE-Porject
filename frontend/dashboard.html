@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badam Bliss | Customer Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">B</div>
+        Badam <span>Bliss</span>
+      </a>
+      <nav>
+        <ul id="auth-nav-links">
+          <!-- Injected via main.js -->
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="nav-btn cart-icon-wrapper">
+          <span style="font-size: 1.3rem;">🛒</span> Cart
+          <span class="cart-badge" id="cart-badge" style="display: none;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Customer Dashboard Panel -->
+  <section class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation Menu -->
+      <aside class="sidebar-menu">
+        <a href="dashboard.html" class="sidebar-link active">🏠 Home Summary</a>
+        <a href="orderHistory.html" class="sidebar-link">📦 Order History</a>
+        <a href="returns.html" class="sidebar-link">♻ Bottle Returns</a>
+        <a href="rewards.html" class="sidebar-link">💎 Rewards points</a>
+        <a href="profile.html" class="sidebar-link">👤 Profile & Addresses</a>
+        <a href="notification.html" class="sidebar-link">🔔 Notifications Inbox</a>
+        <a href="support.html" class="sidebar-link">💬 Support Chat</a>
+      </aside>
+
+      <!-- Main Panel content -->
+      <main class="glass-panel" style="padding: 2.5rem;">
+        <h2 style="font-family:'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem;" id="greeting-title">Welcome back, Customer!</h2>
+        <p style="color:var(--text-muted); margin-bottom: 2rem;">Manage your premium chilled milk deliveries, check reward point histories, and return empty eco glass bottles.</p>
+
+        <!-- Summary Cards -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2rem; margin-bottom: 3rem;">
+          <div style="background:#fff; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding:1.5rem; text-align:center; box-shadow: var(--glass-shadow);">
+            <h4 style="color:var(--text-muted); font-size:0.9rem; text-transform:uppercase; margin-bottom:0.5rem;">Total Reward Points</h4>
+            <p style="font-size: 2.2rem; font-weight:800; color:var(--accent-saffron); margin-bottom: 1rem;" id="dashboard-points-val">0 pts</p>
+            <div style="display:flex; gap:0.5rem; justify-content:center;">
+              <a href="rewards.html" class="btn-primary" style="font-size:0.8rem; padding:0.5rem 1rem;">Redeem Points</a>
+              <a href="returns.html" class="btn-primary" style="background:#fff; color:var(--text-dark); border:1px solid var(--glass-border); font-size:0.8rem; padding:0.5rem 1rem;">Return Bottles</a>
+            </div>
+          </div>
+
+          <div style="background:#fff; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding:1.5rem; display:flex; flex-direction:column; justify-content:center; box-shadow: var(--glass-shadow);">
+            <h4 style="color:var(--text-muted); font-size:0.9rem; text-transform:uppercase; margin-bottom:0.5rem;">Sustainability Impact</h4>
+            <p style="font-size: 1.15rem; font-weight:700; color:var(--cardamom-green); margin-bottom:0.5rem;">🌱 100% Recyclable Packaging</p>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Each glass bottle return prevents landfill waste and feeds points back to your loyalty balance. Thank you for choosing Badam Bliss!</p>
+          </div>
+        </div>
+
+        <!-- Latest Order Tracking Snapshot -->
+        <div>
+          <h3 style="font-family:'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1.2rem;">Latest Order Status</h3>
+          <div id="latest-order-container" style="background:#fcfaf6; border: 1px dashed var(--glass-border); padding: 1.5rem; border-radius: var(--radius-sm);">
+            <!-- Injected via JavaScript -->
+            <p style="color:var(--text-muted); text-align:center;">No recent order found.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-copy" style="margin-top:0;">
+      &copy; 2026 Badam Bliss Premium Systems. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!guardRoute('customer')) return;
+
+      // Populate Name Greeting and Points
+      document.getElementById('greeting-title').textContent = `Welcome back, ${state.user.name}!`;
+      document.getElementById('dashboard-points-val').textContent = `${state.user.rewardPoints} pts`;
+
+      // Fetch latest order tracker status
+      apiFetch('/orders').then(res => {
+        if (res.success && res.orders.length > 0) {
+          const latest = res.orders[0];
+          document.getElementById('latest-order-container').innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <p style="font-weight:700; font-size:1.05rem;">Order Reference: #${latest._id}</p>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Placed on: ${new Date(latest.createdAt).toLocaleDateString()}</p>
+                <p style="font-size:0.95rem; margin-top:0.5rem;">Current Status: <strong style="color:var(--accent-saffron);">${latest.status}</strong></p>
+              </div>
+              <div>
+                <a href="trackOrder.html?orderId=${latest._id}" class="btn-primary">Track Progress</a>
+              </div>
+            </div>
+          `;
+        }
+      }).catch(err => console.warn(err.message));
+    });
+  </script>
+</body>
+</html>
